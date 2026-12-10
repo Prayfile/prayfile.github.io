@@ -19,13 +19,13 @@
 
   function initPrayBackdrop() {
     var threshold = document.getElementById("threshold");
-    var header = document.querySelector(".site-top");
     var heroTitle = document.querySelector(".pray-voice");
     var backdrop = document.getElementById("pray-backdrop");
     if (!threshold || !heroTitle || !backdrop) return;
 
     var fadeDistance = 1;
     var pending = false;
+    var pinTop = 2.6 * 16;
 
     function smoothstep(value) {
       return value * value * (3 - 2 * value);
@@ -33,19 +33,18 @@
 
     function measure() {
       fadeDistance = Math.max(threshold.offsetHeight * 0.72, window.innerHeight * 0.42);
+      pinTop = Math.max(window.innerHeight * 0.06, 2.4 * 16);
     }
 
     function update() {
       var root = document.documentElement;
-      var headerRect = header.getBoundingClientRect();
       var heroRect = heroTitle.getBoundingClientRect();
       var scrollY = window.scrollY || window.pageYOffset;
       var progress = Math.min(1, Math.max(0, scrollY / fadeDistance));
       var eased = smoothstep(progress);
-      var stickyTop = headerRect.top + headerRect.height * 0.55;
       var heroAnchor = heroRect.top + heroRect.height * 0.18;
-      var pinned = heroRect.bottom <= headerRect.bottom + 2;
-      var top = pinned ? stickyTop : Math.max(stickyTop, heroAnchor);
+      var pinned = heroRect.bottom <= pinTop + 2;
+      var top = pinned ? pinTop : Math.max(pinTop, heroAnchor);
 
       backdrop.classList.toggle("is-pinned", pinned);
 
@@ -159,9 +158,59 @@
     }
   }
 
+  function writeClipboard(text, onSuccess) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+        fallbackCopy(text, onSuccess);
+      });
+      return;
+    }
+    fallbackCopy(text, onSuccess);
+  }
+
+  function initCopyMarkdown() {
+    var buttons = document.querySelectorAll("[data-copy-markdown]");
+    if (!buttons.length) return;
+
+    var markdownUrl = new URL("index.md", window.location.href).href;
+
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var button = event.currentTarget;
+        var previous = button.textContent;
+
+        function markDone(label) {
+          button.textContent = label;
+          button.classList.add("is-copied");
+          window.setTimeout(function () {
+            button.textContent = previous;
+            button.classList.remove("is-copied");
+          }, 1400);
+        }
+
+        fetch(markdownUrl, { headers: { Accept: "text/markdown, text/plain;q=0.9, */*;q=0.8" } })
+          .then(function (response) {
+            if (!response.ok) throw new Error("markdown fetch failed");
+            return response.text();
+          })
+          .then(function (text) {
+            writeClipboard(text.replace(/\n$/, ""), function () {
+              markDone("copied");
+            });
+          })
+          .catch(function () {
+            markDone("failed");
+          });
+      });
+    }
+  }
+
   initScrollVibe();
   initPrayBackdrop();
   initMorseDrift();
   initCopyRites();
   initPromptVeil();
+  initCopyMarkdown();
 })();

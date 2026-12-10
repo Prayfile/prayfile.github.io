@@ -40,7 +40,7 @@ colors:
 
 ## Typography
 
-Two families only. Newsreader (OFL, Production Type) for brand voice, signals, body, and subtitles; use optical sizing (`opsz`) so display cuts stay open and text cuts stay sturdy on screen. IBM Plex Mono for nav, thresholds, commands, and ledger labels. Body copy may justify; code never does.
+Two families only. Newsreader (OFL, Production Type) for brand voice, signals, body, and subtitles; use optical sizing (`opsz`) so display cuts stay open and text cuts stay sturdy on screen. IBM Plex Mono for thresholds, commands, prompt-bar labels, and ledger labels. Body copy may justify; code never does.
 
 ```yaml
 typography:
@@ -86,7 +86,7 @@ typography:
 
 ## Layout
 
-Single centered column. Measure stays near 34rem for prose. Sections are plinths separated by hairline dividers and large vertical gaps. Nav is fixed, uppercase mono, sparse. Hero is full-bleed atmosphere behind type — not an inset media card.
+Single centered column. Measure stays near 34rem for prose. Sections are plinths separated by hairline dividers and large vertical gaps. No top nav; brand lives in the hero. Hero is full-bleed atmosphere behind type — not an inset media card.
 
 ```yaml
 spacing:
@@ -125,15 +125,25 @@ Landing primitives map to CSS in `assets/landing.css`:
 - **whisper** — small centered aside under a rite
 - **threshold-link** — uppercase mono CTA in the hero
 - **veil** — animated collapse for the agent prompt; closed by default; bar holds prompt show/hide, copy, and `llms.txt`
+- **prompt-bar--ask** — second mono row under the prompt bar for ask/share actions; same control voice as copy / `llms.txt`; no dropdown, no icons
 
 Do not introduce card grids, feature icon rows, or marketing stat strips.
 
+### Ask and share actions
+
+Content landing only. Keep these under `#prompt`:
+
+- markdown — open `index.md`
+- copy md — fetch `index.md` into the clipboard
+- chatgpt / claude — deep link with a prompt that points at the canonical markdown URL
+- edit — landing markdown on GitHub
+
+Skip MCP install entries unless this origin exposes tools. Skip PDF unless a real export path exists.
+
+To add an action: append an `.adopt-llms` link or a `copy-rite` button in `.prompt-bar--ask`, keep labels short mono uppercase, and use `data-copy-markdown` only for clipboard fetch.
+
 ```yaml
 components:
-  site-top:
-    backgroundColor: "{colors.void}"
-    textColor: "{colors.ink-faint}"
-    typography: "{typography.label}"
   signal:
     textColor: "{colors.primary}"
     typography: "{typography.signal}"

@@ -6,7 +6,7 @@ Canonical site: [pray.kisko.dev](https://pray.kisko.dev/). HTML is a one-screen 
 
 ## Start here
 
-- [Landing (HTML)](https://pray.kisko.dev/): Brand, install, collapsed prompt (show / copy), outbound links
+- [Landing (HTML)](https://pray.kisko.dev/): Brand, install, collapsed prompt (show / copy / llms.txt), ask row (markdown / copy md / chatgpt / claude / edit), outbound links
 - [Landing (Markdown)](https://pray.kisko.dev/index.md): Same content without layout or scripts
 - [Specification](https://github.com/kiskolabs/pray/blob/main/SPEC.md): Prayfile format and CLI contract (`compose`, `tree`, `pray`, `file:`, `pray format`)
 - [Install](https://github.com/kiskolabs/pray#install-pray): `cargo install pray-cli --locked` (binary name `pray`; git: `cargo install --git https://github.com/kiskolabs/pray --locked pray-cli`)

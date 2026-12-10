@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060608">
+  <meta name="description" content="One hundred generative visuals. Select a study, play with its motion and perform with touch or keys.">
+  <title>pray / clipart</title>
+  <link rel="canonical" href="https://pray.kisko.dev/demos/clipart/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./page.css">
+  <script type="module" src="./page.mjs"></script>
+</head>
+<body>
+  <header class="catalog-header">
+    <div><h1>pray / visuals</h1><p>Select a study. Move, touch, play.</p></div>
+    <div class="catalog-actions"><button type="button" id="motion">Pause motion</button><button type="button" id="open-stage">Open stage</button></div>
+  </header>
+  <main id="drawings" aria-label="One hundred generative visuals"></main>
+  <dialog aria-labelledby="stage-title" aria-describedby="stage-help">
+    <canvas tabindex="0" aria-label="Interactive generative visual"></canvas>
+    <div class="stage-heading"><h2 id="stage-title">Visual 001</h2><button type="button" data-action="close">Close <kbd>Esc</kbd></button></div>
+    <div class="stage-controls">
+      <div class="transport"><button type="button" data-action="previous" aria-label="Previous visual">&lt; Previous</button><output id="selection" aria-live="polite"></output><button type="button" data-action="next" aria-label="Next visual">Next &gt;</button></div>
+      <div class="effects"><button type="button" data-action="play">Pause</button><button type="button" data-action="effect">Effect: Flow</button><button type="button" data-action="burst">Burst</button><button type="button" data-action="auto" aria-pressed="false">Auto</button><button type="button" data-action="fullscreen">Full screen</button></div>
+      <p id="stage-help">Move or drag to shape. Press for a burst. Left / right: visual. Up / down: effect. Space: burst. P: pause. F: full screen.</p>
+      <p id="stage-note" role="status"></p>
+    </div>
+  </dialog>
+  <p role="status"></p>
+  <noscript><p>Please enable JavaScript to see and play the visuals.</p></noscript>
+</body>
+</html>

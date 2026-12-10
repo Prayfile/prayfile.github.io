@@ -80,6 +80,10 @@ pray verify passes, AGENTS.md and skills are rendered from lock, project overlay
 
 ## Links
 
+- [Generative clipart](https://pray.kisko.dev/demos/clipart/)
 - [llms.txt](https://pray.kisko.dev/llms.txt)
+- [Open in ChatGPT](https://chat.openai.com/?q=Read%20https%3A%2F%2Fpray.kisko.dev%2Findex.md%20and%20answer%20questions%20about%20the%20content.)
+- [Open in Claude](https://claude.ai/new?q=Read%20https%3A%2F%2Fpray.kisko.dev%2Findex.md%20and%20answer%20questions%20about%20the%20content.)
+- [Edit on GitHub](https://github.com/prayfile/prayfile.github.io/blob/main/index.md)
 - [Chamber essay](https://amaaov.github.io/pages/20260626120000_prayfile_language_before_inference_en.html)
 - [Interactive demo](https://amaaov.github.io/pages/20260627120000_pray_demo_en.html)

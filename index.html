@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
   <link href="https://fonts.bunny.net/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/landing.css?v=202611101920">
+  <link rel="stylesheet" href="assets/landing.css?v=202612101012">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,16 +73,6 @@
   <div class="vignette" aria-hidden="true"></div>
   <div class="pray-backdrop" id="pray-backdrop" aria-hidden="true">pray</div>
 
-  <header class="site-top">
-    <a class="home-link" href="#threshold">pray</a>
-    <nav class="top-nav" aria-label="Site">
-      <a class="nav-link" href="#install">install</a>
-      <a class="nav-link" href="#prompt">prompt</a>
-      <a class="nav-link" href="llms.txt">llms.txt</a>
-      <a class="nav-link" href="https://github.com/kiskolabs/pray" target="_blank" rel="noopener noreferrer">spec</a>
-    </nav>
-  </header>
-
   <main class="chamber chamber--screen" aria-label="pray landing">
     <section class="plinth plinth--title" id="threshold">
       <div class="plinth-inner">
@@ -112,6 +102,28 @@ pray init && pray install && pray plan && pray apply</code></pre>
         </button>
         <button type="button" class="copy-rite copy-rite--bar" data-copy-target="adopt-prompt">copy</button>
         <a class="adopt-llms" href="llms.txt">llms.txt</a>
+      </div>
+      <div class="prompt-bar prompt-bar--ask" aria-label="Ask and share">
+        <a class="adopt-llms" href="index.md">markdown</a>
+        <button type="button" class="copy-rite copy-rite--bar" data-copy-markdown>copy md</button>
+        <a
+          class="adopt-llms"
+          href="https://chat.openai.com/?q=Read%20https%3A%2F%2Fpray.kisko.dev%2Findex.md%20and%20answer%20questions%20about%20the%20content."
+          target="_blank"
+          rel="noopener noreferrer"
+        >chatgpt</a>
+        <a
+          class="adopt-llms"
+          href="https://claude.ai/new?q=Read%20https%3A%2F%2Fpray.kisko.dev%2Findex.md%20and%20answer%20questions%20about%20the%20content."
+          target="_blank"
+          rel="noopener noreferrer"
+        >claude</a>
+        <a
+          class="adopt-llms"
+          href="https://github.com/prayfile/prayfile.github.io/blob/main/index.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >edit</a>
       </div>
       <div class="veil" id="prompt-veil">
         <div class="veil-clip">
@@ -181,6 +193,8 @@ pray verify passes, AGENTS.md and skills are rendered from lock, project overlay
       <p class="foot-links foot-links--inline">
         <a href="index.md">markdown</a>
         <span aria-hidden="true">·</span>
+        <a href="demos/clipart/">clipart</a>
+        <span aria-hidden="true">·</span>
         <a href="https://amaaov.github.io/pages/20260626120000_prayfile_language_before_inference_en.html">essay</a>
         <span aria-hidden="true">·</span>
         <a href="https://amaaov.github.io/pages/20260627120000_pray_demo_en.html">demo</a>
@@ -188,6 +202,6 @@ pray verify passes, AGENTS.md and skills are rendered from lock, project overlay
     </section>
   </main>
 
-  <script src="assets/landing.js?v=202611101920" defer></script>
+  <script src="assets/landing.js?v=202612101012" defer></script>
 </body>
 </html>
