@@ -6,16 +6,27 @@ Canonical URL: https://pray.kisko.dev/
 
 > treat pre-inference input as a dependency
 
-## Install
+## Try a local project
 
-```bash
-cargo install pray-cli --locked
-pray init && pray install && pray plan && pray apply
+Install the CLI with `cargo install pray-cli --locked`. In an empty directory, write one instruction in `notes.md`. Save this as `Prayfile`.
+
+```ruby
+prayfile "1"
+compose "AGENTS.md" do
+  pray "./notes.md"
+end
 ```
 
-Binary `pray` · package `pray-cli` · then commit lock and rendered targets.
+Run `pray plan` and review the proposed changes to `AGENTS.md` and `Prayfile.lock`. If both look right, write them and check the result.
 
-## Prompt
+```sh
+pray install
+pray verify --strict
+```
+
+For a previously managed file, run `pray verify --strict` before writing. If markers are missing, save a copy outside the project. Compare it with the last known good version and reconcile local edits before restoring the markers.
+
+## Optional amkisko/prayers prompt
 
 [llms.txt](https://pray.kisko.dev/llms.txt)
 
@@ -33,7 +44,9 @@ Prerequisites
 1. Install CLI: cargo install pray-cli --locked
    (git: cargo install --git https://github.com/kiskolabs/pray --locked pray-cli)
 2. Read https://pray.kisko.dev/ and https://github.com/amkisko/prayers README (consumer section).
-3. Prefer destination DSL: compose / tree / pray …, file: (run `pray format` if legacy target/agent syntax appears).
+3. For an existing installation, run `pray verify --strict` before writing. Stop on failure.
+   If markers are missing, save a copy outside the project and reconcile local edits before restoring the markers.
+4. Prefer compose, tree and pray with file:. Legacy target and agent forms still work with warnings.
 
 Do this in the repo root
 1. If no Prayfile: `pray init`, then replace the scaffold with an amkisko-style Prayfile.
@@ -53,22 +66,19 @@ Do this in the repo root
    - Tree dependency-policy / rfc-process / claims-audit / preferred-stack / planned-release / durable-cache whenever those are composed (procedures live in the skills).
    - Add product-surface packages only if true: keep-the-work (person-facing place), background-jobs, delivery-budgets (ships bytes), durable-cache (cache/rebuildable derived state), io-simulation, pressure-benchmarking (skill), planned-release when the product uses that release rhythm.
    - Keep AGENTS.md under ~16 KiB; prefer fragments <1 KB; large procedure → skill + short pointer.
-6. Resolve and materialize:
-   pray install
-   pray plan
-   pray apply
-   pray verify
+6. Run pray plan. Stop for review of destinations and lock changes.
+   Once approved, run pray install to write the files, then pray verify --strict.
 7. Commit: Prayfile, Prayfile.lock, rendered AGENTS.md, .agents/skills/**, community files if rendered, .agents/project.md, .gitignore update.
    Do not commit .pray/cache.
 
 Hard rules
 - Never hand-edit managed spans between <!-- pray:… --> markers; change Prayfile (or project.md) and re-apply.
-- Shared prayers stay generic; local paths/secrets/deploy detail stay in .agents/ and docs/.
-- After publishers bump packages: pray update && pray plan && pray apply && pray verify.
+- Keep shared prayers generic. Keep secrets out of instructions and docs.
+- For updates, run pray verify --strict, then pray update --dry-run. Review before running pray update and pray verify --strict.
 - Mirror a sibling amkisko consumer Prayfile of the same language when unsure; do not invent a parallel instruction system beside Prayfile.
 
 Done when
-pray verify passes, AGENTS.md and skills are rendered from lock, project overlay is composed first, and cache is ignored.
+pray verify --strict passes, AGENTS.md and skills are rendered from lock, project overlay is composed first, and cache is ignored.
 ```
 
 </details>
